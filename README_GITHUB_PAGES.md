@@ -15,7 +15,7 @@
 Client ID 자체는 비밀번호가 아니지만, 승인된 JavaScript 원본에는 실제 GitHub Pages 주소를 등록해야 합니다. 예: `https://계정명.github.io` 또는 프로젝트 페이지의 실제 origin.
 
 ## 3. 기능 배치
-- **DEFER / CMS:** Gmail 연결 및 메일 발송
+- **DEFER / CMS:** Gmail 읽기 연결, 메일 검색 및 데이터 가져오기
 - **MEL / CDL / NEF:** 항목별 첨부파일 로컬 보관
 - **WORK:** Google Drive에 저장 / Drive에서 불러오기
 - **OCR:** 정비보고서 이미지 문자 인식
@@ -32,8 +32,8 @@ Drive 데이터는 `appDataFolder` 영역에 `aerok-maintenance-sync.json`으로
 
 **주의:** 한 번의 JSON 동기화 데이터는 현재 4.5MB 이하로 제한합니다. 첨부파일이 많거나 큰 경우 동기화가 실패할 수 있습니다. Drive 동기화는 자동 실시간 동기화가 아니라 WORK 페이지에서 사용자가 직접 실행하는 업로드/복원 방식입니다.
 
-## 5. Gmail 설정
-Gmail은 DEFER와 CMS에서만 표시됩니다. Google Cloud 프로젝트에서 Gmail API를 활성화하고 OAuth 동의 화면을 설정해야 실제 메일 발송이 가능합니다. 현재 앱은 `gmail.send` 권한을 요청합니다.
+## 5. Gmail 데이터 가져오기
+Gmail은 DEFER와 CMS에서만 표시됩니다. 페이지에서 Client ID를 저장하고 Gmail 연결을 누른 뒤 검색어를 입력해 메일 목록을 불러옵니다. 각 메일의 가져오기 버튼으로 현재 페이지(DEFER 또는 CMS)에 기록합니다. 실제 사용 전 Google Cloud Console에서 Gmail API 활성화 및 OAuth 읽기 권한 승인이 필요합니다. 이 기능은 메일 발송 기능이 아닙니다.
 
 ## 6. 데이터와 제한 사항
 - 브라우저 로컬 저장소와 IndexedDB에 먼저 저장됩니다. PC와 스마트폰의 로컬 데이터는 자동으로 합쳐지지 않습니다.

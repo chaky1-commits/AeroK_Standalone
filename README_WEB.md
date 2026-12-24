@@ -5,8 +5,8 @@
 ## 주요 메뉴
 - HOME: 대시보드 및 JSON 백업/가져오기
 - MEL: MEL Entries / MEL Item / CDL / NEF 자료 및 해당 분류 첨부파일
-- DEFER: DEFER 기록 및 Gmail 발송
-- CMS: CMS 기록 및 Gmail 발송
+- DEFER: DEFER 기록 및 Gmail 데이터 가져오기
+- CMS: CMS 기록 및 Gmail 데이터 가져오기
 - WORK: ATA 순서별 정비작업 및 Google Drive 클라우드 백업/복원
 - OCR: 정비보고서 이미지 문자 인식
 
