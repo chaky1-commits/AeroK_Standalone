@@ -15,3 +15,60 @@
 /* Accessibility pass: larger type while preserving the Aero K visual system */
 html{font-size:18px}body{font-size:17px;line-height:1.5}.hero{font-size:1rem}.hero p{font-size:17px}.shared-search input{font-size:18px}.tail-select{font-size:18px}.tail-select select{font-size:21px}.panel-title h2{font-size:25px}.subtle{font-size:15px;line-height:1.5}.shortcut{font-size:15px;line-height:1.35}.metric{font-size:16px}.list-row{font-size:21px}.record h3,.work-row h3{font-size:21px}.field label{font-size:14px}.field b{font-size:17px;line-height:1.4}.work-row p{font-size:17px;line-height:1.55}.small-btn,.action,.outline-green{font-size:16px;min-height:44px;padding:10px 14px}.form-label{font-size:16px;line-height:1.5}.form-label input,.form-label textarea,.form-label select,.gmail-panel>input,.gmail-panel textarea,.gmail-import-tools input{font-size:17px;min-height:48px;padding:11px 13px}.bottom-nav button{font-size:13px}.bottom-nav button i{font-size:25px}#toast{font-size:15px;padding:12px 18px}.attachment-item{font-size:16px}.gmail-message{padding:14px 0;border-bottom:1px solid var(--line)}.gmail-message b{font-size:17px}.gmail-message small{display:block;font-size:14px;color:var(--muted)}.gmail-message p{font-size:15px;line-height:1.5}.mel-reg-filter{display:block;margin-top:16px}.mel-entry{background:#fbfdff;border:1px solid #e1eaf5;border-radius:14px;padding:14px;margin:10px 0}.gmail-import-tools{display:flex;gap:9px;align-items:stretch;margin:14px 0;flex-wrap:wrap}.gmail-import-tools input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:12px}.gmail-import-list{max-height:560px;overflow:auto}.gmail-panel .form-label input{width:100%;border:1px solid var(--line);border-radius:12px;margin-top:6px}.chapter-index{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:390px){html{font-size:17px}.hero{min-height:320px}.field b{font-size:16px}.panel-title h2{font-size:23px}.small-btn,.action{font-size:15px}.bottom-nav button{font-size:11px}}
+
+/* v7: larger, consistent typography. Layout, colors, spacing and component shapes remain unchanged. */
+body{font-size:18px;line-height:1.55}
+.hero .brand{font-size:26px}
+.hero h1{font-size:21px;line-height:1.2}
+.hero p{font-size:16px;line-height:1.45}
+.live-dot,.gmail-connect{font-size:12px}
+.shared-search input,.tail-select,.tail-select select{font-size:17px}
+.panel-title h2{font-size:22px}
+.subtle,.section-label{font-size:14px;line-height:1.5}
+.shortcut{font-size:14px;line-height:1.4}
+.shortcut strong{font-size:21px}
+.metric{font-size:15px;line-height:1.4}
+.metric small{font-size:13px}
+.action,.small-btn,.outline-green{font-size:15px;line-height:1.35}
+.list-row{font-size:19px;line-height:1.45}
+.record h3,.work-row h3{font-size:19px;line-height:1.4}
+.field label,.form-label{font-size:14px;line-height:1.5}
+.field b{font-size:16px;line-height:1.5}
+.work-row p,.detail-box{font-size:16px;line-height:1.6}
+.pill{font-size:13px}
+.bottom-nav button{font-size:12px;line-height:1.25}
+.bottom-nav button i{font-size:23px}
+.attachment-item,.gmail-message b{font-size:15px}
+.gmail-message small{font-size:13px}
+.gmail-message p,.revision-note{font-size:14px;line-height:1.55}
+.form-label input,.form-label textarea,.form-label select,#ocrText,.gmail-panel input,.gmail-panel textarea{font-size:16px;line-height:1.45}
+#toast{font-size:14px}
+@media(max-width:430px){
+  body{font-size:17px}
+  .hero .brand{font-size:24px}
+  .hero h1{font-size:19px}
+  .hero p{font-size:14px}
+  .live-dot,.gmail-connect{font-size:11px}
+  .shared-search input,.tail-select,.tail-select select{font-size:15px}
+  .panel-title h2{font-size:19px}
+  .subtle,.section-label{font-size:13px}
+  .shortcut{font-size:13px}
+  .shortcut strong{font-size:19px}
+  .metric{font-size:14px}
+  .metric small{font-size:12px}
+  .action,.small-btn,.outline-green{font-size:14px}
+  .list-row{font-size:17px}
+  .record h3,.work-row h3{font-size:18px}
+  .field label,.form-label{font-size:13px}
+  .field b{font-size:15px}
+  .work-row p,.detail-box{font-size:15px}
+  .bottom-nav button{font-size:11px}
+  .bottom-nav button i{font-size:21px}
+  .attachment-item{font-size:14px}
+  .form-label input,.form-label textarea,.form-label select,#ocrText,.gmail-panel input,.gmail-panel textarea{font-size:15px}
+}
+@media(max-width:360px){
+  .bottom-nav button{font-size:10px}
+  .hero .brand{font-size:22px}
+  .panel-title h2{font-size:18px}
+}
