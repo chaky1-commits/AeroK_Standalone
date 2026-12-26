@@ -138,14 +138,25 @@ function extractSection(text,startLabels,endLabels){
 }
 function parseOcr(){
   const t=$('#ocrText').value||state.ocrText;state.ocrText=t;
-  const reg=findValue(t,['REG(?:ISTRATION)?','AIRCRAFT\\s+REG(?:ISTRATION)?','A/C\\s+REG'])||((t.match(/\bHL\s*\d{4}\b/i)||[])[0]||'').replace(/\s/g,'').toUpperCase();
-  const mal=extractSection(t,['MALFUNCTION','ITEM\\s*B'],['CORRECTIVE\\s+ACTION','ACTION\\s+TAKEN','RECTIFICATION','REMARKS'])||findValue(t,['MALFUNCTION','ITEM\\s*B']);
-  const action=extractSection(t,['CORRECTIVE\\s+ACTION','ACTION\\s+TAKEN','RECTIFICATION'],['END\\s+OF\\s+REPORT','SIGNATURE','REPORTED\\s+BY']);
+  // Aero-K Flight & Maintenance Log 전용 보조 추출. 필기체 값은 반드시 사용자가 원본과 대조.
+  const reg=findValue(t,['REG(?:ISTRATION)?','AIRCRAFT\s+REG(?:ISTRATION)?','A/C\s+REG'])||((t.match(/\bHL\s*\d{4}\b/i)||[])[0]||'').replace(/\s/g,'').toUpperCase();
+  const mal=extractSection(t,['MALFUNCTION','ITEM\s*B'],['CORRECTIVE\s+ACTION','ACTION\s+TAKEN','RECTIFICATION','REMARKS'])||findValue(t,['MALFUNCTION','ITEM\s*B']);
+  const action=extractSection(t,['CORRECTIVE\s+ACTION','ACTION\s+TAKEN','RECTIFICATION'],['END\s+OF\s+REPORT','SIGNATURE','REPORTED\s+BY']);
+  const melRef=(t.match(/\bMEL\s*([0-9]{2})[- ]([0-9]{2})[- ]([0-9]{2}[A-Z]?)\b/i)||[]);
+  const ataRaw=findValue(t,['ATA','ATA\s+CHAPTER']);
+  const ata=(ataRaw.match(/\d{2}/)||[])[0]||(melRef[1]||'');
+  const dateRaw=(t.match(/\b(?:0?[1-9]|[12]\d|3[01])\s+(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s+20\d{2}\b/i)||[])[0]||findValue(t,['DATE\s*\(?(?:UTC|KST)?\)?']);
+  const dateMatch=String(dateRaw).match(/(\d{1,2})\s+([A-Z]{3})\s+(20\d{2})/i);
+  const months={JAN:'01',FEB:'02',MAR:'03',APR:'04',MAY:'05',JUN:'06',JUL:'07',AUG:'08',SEP:'09',OCT:'10',NOV:'11',DEC:'12'};
+  const date=dateMatch?`${dateMatch[3]}-${months[dateMatch[2].toUpperCase()]||'01'}-${String(dateMatch[1]).padStart(2,'0')}`:dateRaw;
   const leg=(mal.match(/\bLEG\s*(?:NO\.?\s*)?[:#-]?\s*([1-4])\b/i)||t.match(/\bLEG\s*(?:NO\.?\s*)?[:#-]?\s*([1-4])\b/i)||[])[1]||'';
-  const vals={registration:reg,date:findValue(t,['DATE']),flight:findValue(t,['FLIGHT\\s*NO\\.?','FLIGHT\\s*NUMBER']),legNo:leg,route:findValue(t,['FROM\\s*[/\\-]\\s*TO','FROM/TO']),ata:findValue(t,['ATA']),occ:findValue(t,['OCC']),type:findValue(t,['TYPE']),malfunction:mal,correctiveAction:action};
-  const labels={registration:'AIRCRAFT REGISTRATION',date:'DATE',flight:'FLIGHT NO.',legNo:'LEG NO. (1–4)',route:'FROM / TO',ata:'ATA',occ:'OCC',type:'TYPE',malfunction:'MALFUNCTION (ITEM B)',correctiveAction:'CORRECTIVE ACTION'};
+  const pageNo=((t.match(/\bK\s*0?\d{5,7}\b/i)||[])[0]||'').replace(/\s/g,'');
+  const station=findValue(t,['STATION','APT']);
+  const itemNo=findValue(t,['ITEM\s*NO\.?','ITEM']);
+  const vals={registration:reg,date,flight:findValue(t,['FLIGHT\s*NO\.?','FLIGHT\s*NUMBER']),legNo:leg,route:findValue(t,['FROM\s*[/\-]\s*TO','FROM/TO']),ata,occ:findValue(t,['OCC']),type:findValue(t,['TYPE']),pageNo,station,itemNo,malfunction:mal,correctiveAction:action};
+  const labels={registration:'AIRCRAFT REGISTRATION',date:'DATE',flight:'FLIGHT NO. (해당 LEG 확인)',legNo:'LEG NO. (1–4)',route:'FROM / TO',ata:'ATA (MEL 참조번호 보조 추출)',occ:'OCC',type:'TYPE',pageNo:'LOG PAGE NO.',station:'STATION',itemNo:'MAINTENANCE ITEM NO.',malfunction:'MALFUNCTION',correctiveAction:'CORRECTIVE ACTION'};
   $('#ocrFields').innerHTML=Object.entries(vals).map(([k,v])=>`<label class="form-label">${labels[k]}${['malfunction','correctiveAction'].includes(k)?`<textarea data-ocr="${k}" rows="${k==='correctiveAction'?4:3}">${esc(v)}</textarea>`:`<input data-ocr="${k}" value="${esc(v)}">`}</label>`).join('');
-  toast('필드 추출 완료. 원본과 대조해 기번·날짜·편명·레그·결함·조치 내용을 확인하세요.');
+  toast('필드 추출 완료. 필기체·편명·레그·날짜·ATA는 원본 로그와 대조한 뒤 저장하세요.');
 }
 function saveOcrRecord(){
   const vals={};$('#ocrFields').querySelectorAll('[data-ocr]').forEach(e=>vals[e.dataset.ocr]=e.value.trim());
